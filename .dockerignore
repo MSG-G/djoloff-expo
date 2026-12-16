@@ -1,0 +1,14 @@
+*
+!package.json
+!bun.lock
+!bunfig.toml
+!tsconfig.json
+!vite.config.ts
+!public/
+!public/**
+!src/
+!src/**
+**/.env*
+**/*.sqlite*
+**/*windows.xml
+**/team.json

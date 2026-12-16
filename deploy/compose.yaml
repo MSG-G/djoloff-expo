@@ -1,0 +1,33 @@
+name: djoloff-expo
+
+services:
+  app:
+    build:
+      context: ..
+    restart: unless-stopped
+    env_file: .env
+    # SQLite : ne jamais lancer plusieurs instances.
+    # Le port 3000 n'est pas publié : seul Caddy y accède.
+    volumes:
+      - donnees:/data
+
+  caddy:
+    build:
+      context: ./caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: ${DOMAIN:?Indiquez DOMAIN dans deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificats:/data
+      - caddy-config:/config
+
+volumes:
+  donnees:
+  certificats:
+  caddy-config:

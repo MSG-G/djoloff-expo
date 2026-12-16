@@ -1,0 +1,33 @@
+{$DOMAIN} {
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+	}
+	request_body {
+		max_size 3MB
+	}
+	route {
+		# Limites larges : au salon, beaucoup de visiteurs partagent la meme adresse IP.
+		rate_limit {
+			zone inscription {
+				match {
+					path /api/expo/register
+				}
+				key {remote_host}
+				events 60
+				window 1m
+			}
+			zone connexion {
+				match {
+					path /api/expo/login /api/expo/signup /api/expo/email-login /api/expo/verify
+				}
+				key {remote_host}
+				events 20
+				window 1m
+			}
+		}
+		reverse_proxy app:3000
+	}
+}

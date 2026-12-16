@@ -1,0 +1,23 @@
+{
+  "name": "Djoloff Relax · Équipe",
+  "short_name": "Djoloff Relax",
+  "lang": "fr",
+  "start_url": "/equipe",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#003460",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/equipe.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}
